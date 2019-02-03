@@ -46,3 +46,25 @@ ansible 2.7.6
   python version = 2.7.12 (default, Nov 12 2018, 14:36:49) [GCC 5.4.0 20160609]
 root@118-27-21-54:~#
 ```
+
+# Settiing systemd
+## Create Unit File for systemd
+```
+root@118-27-21-54:~# cat /etc/systemd/system/auto-deploy.service
+[Unit]
+Description = Auto Deploy using Ansible.
+After = ssh.service
+
+[Service]
+EnvironmentFile = /etc/default/auto-deploy
+ExecStart = /opt/hello.sh ${INVENTORY} ${EXTRA_VARS}
+Type = oneshot
+
+[Install]
+WantedBy = multi-user.target
+root@118-27-21-54:~#
+```
+## enable service for auto start
+```
+systemctl enable auto-deploy.service
+```

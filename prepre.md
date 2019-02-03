@@ -4,12 +4,7 @@
 # Install Packages
 ## command
 ```
-pip install ansible
-apt install pip
-pip install --upgrade pip
-pip install ansible
-pip2 list
-ansible --verison
+bash -x prepre.sh
 ```
 ## result
 
